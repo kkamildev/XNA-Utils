@@ -1,0 +1,123 @@
+
+using Microsoft.Xna.Framework;
+using XnaUtils.Input;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+
+namespace XnaUtils.Components.Texts;
+
+public class Text<Font> : IDisposable where Font : struct, Enum
+{
+    protected int _font;
+    protected string _cache;
+    protected string _translationKey;
+    protected Vector2 _position;
+    private object[] _stringParams;
+    public Color Color{get;set;}
+    public float LayerDepth{get;set;}
+    public float Scale{get;set;}
+
+    public Text(Font font, string translationKey, Vector2 position)
+    {
+        _font = (int)(object)font;
+        _stringParams = [];
+        TranslationKey = translationKey;
+        Position = position;
+        LayerDepth = 1f;
+        Scale = 1f;
+        Color = Color.White;
+        Setup.LL.OnChangeLanguage+=UpdateText;
+    }
+
+    private void UpdateText()
+    {
+        if(Setup.LL.Translations.TryGetValue(_translationKey, out string value))
+        {
+            if(_stringParams.Length == 0)
+            {
+                _cache = value;
+            } else
+            {
+                _cache = string.Format(value, StringParams);
+            }
+        } else
+        {
+            if(_stringParams.Length == 0)
+            {
+                _cache = _translationKey;
+            } else
+            {
+                _cache = string.Format(_translationKey, StringParams);
+            }
+        }
+    }
+
+    public virtual void Draw()
+    {
+        Setup.Batch.DrawString(Setup.CL.Fonts[_font], Content, Position, Color, 0f, Vector2.Zero, Scale, SpriteEffects.None, LayerDepth);
+    }
+
+    public void Dispose()
+    {
+        Setup.LL.OnChangeLanguage-=UpdateText;
+    }
+
+    public virtual void ChangeParam(int index, object obj)
+    {
+        _stringParams[index] = obj;
+        UpdateText();
+    } 
+
+    public virtual object[] StringParams
+    {
+        get
+        {
+            return _stringParams;
+        }
+        set
+        {
+            _stringParams = value;
+            UpdateText();
+        }
+    }
+
+    public string Content
+    {
+        get
+        {
+            return _cache;
+        }
+    }
+    public virtual string TranslationKey
+    {
+        get
+        {
+            return _translationKey;
+        }
+        set
+        {
+            _translationKey = value;
+            UpdateText();
+        }
+    }
+
+    public virtual float Alpha
+    {
+        set
+        {
+            Color = new Color(Color, value);
+        }
+    }
+
+    public Vector2 Position
+    {
+        get
+        {
+            return _position;
+        }
+        set
+        {
+            _position = value;
+        }
+    }
+}
