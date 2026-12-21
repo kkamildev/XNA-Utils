@@ -18,7 +18,10 @@ public class Resource<T> where T : struct, Enum
         TEXTURE,
         FONT,
         SOUND,
-        MUSIC
+        MUSIC,
+        MODEL,
+        EFFECT,
+        COLOR
     }
 
     private readonly string _path;
@@ -30,6 +33,11 @@ public class Resource<T> where T : struct, Enum
         _resourceName = resourceName;
         _typeOfResource = typeOfResource;
         _path = path;
+    }
+    public Resource(T resourceName, Type typeOfResource)
+    {
+        _resourceName = resourceName;
+        _typeOfResource = typeOfResource;
     }
 
     public string Path

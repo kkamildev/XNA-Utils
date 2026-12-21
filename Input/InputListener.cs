@@ -43,6 +43,7 @@ public class InputListener<Control> where Control : struct, Enum
         }
     }
 
+    public event Action<string> OnPressedAnyKeyboardKey;
     private readonly Dictionary<ControlMap, Action<bool>> _actions;
     private event Action _anyKeyPressedAction;
     private KeyboardState _keyboardState;
@@ -78,7 +79,7 @@ public class InputListener<Control> where Control : struct, Enum
     }
 
     /// <summary>
-    /// Subcribes action to given Control value
+    /// Subscribes action to given Control value
     /// </summary>
     /// <param name="control">Control value from enum</param>
     /// <param name="action">Click action with bool value. Returns true where control is hold, when controll is only single click false</param>
@@ -95,7 +96,7 @@ public class InputListener<Control> where Control : struct, Enum
         }
     }
     /// <summary>
-    /// Subribes action to any pressed control
+    /// Subscribes action to any pressed control
     /// </summary>
     /// <param name="anyKeyPressedAction">Click action that will invoke after any key click/hold</param>
     public void SubcribeAnyKeyPressedAction(Action anyKeyPressedAction)
@@ -103,7 +104,7 @@ public class InputListener<Control> where Control : struct, Enum
         _anyKeyPressedAction += anyKeyPressedAction;
     }
     /// <summary>
-    /// Unsubcribes action to given Control value
+    /// Unsubscribes action to given Control value
     /// </summary>
     /// <param name="control">Control value from enum</param>
     /// <param name="action">Click action with bool value. Returns true where control is hold, when controll is only single click false</param>
@@ -120,7 +121,7 @@ public class InputListener<Control> where Control : struct, Enum
         }
     }
     /// <summary>
-    /// Unsubribes action to any pressed control
+    /// Unsubscribes action to any pressed control
     /// </summary>
     /// <param name="anyKeyPressedAction">Click action that will invoke after any key click/hold</param>
     public void UnsubcribeAnyKeyPressedAction(Action anyKeyPressedAction)

@@ -16,7 +16,7 @@ public static class ColorHelper
     /// <param name="color">XNA color object that will be converted to Hex</param>
     /// <param name="includeAlpha">if true, changes format that include alpha, default false</param>
     /// <returns>String that is Hex Color value</returns>
-    public static string ToHex(Color color, bool includeAlpha = false)
+    public static string ToHex(this Color color, bool includeAlpha = false)
     {
         if (includeAlpha)
         {
@@ -30,9 +30,6 @@ public static class ColorHelper
     /// <param name="hex">Hex string</param>
     /// <returns>XNA Color object</returns>
     /// <exception cref="ArgumentException"></exception>
-    /// <remarks>
-    /// ArgumentException is thrown if hex string format is invalid
-    /// </remarks>
     public static Color FromHex(string hex)
     {
         if (hex.StartsWith('#')) hex = hex[1..];

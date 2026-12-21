@@ -2,7 +2,7 @@
 
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using XnaUtils.Logs;
+using XnaUtils.Exceptions;
 
 namespace XnaUtils.Input;
 
@@ -30,10 +30,7 @@ public class LangLoader
     /// Constructor that default language on startup
     /// </summary>
     /// <param name="langName">Name of file to load</param>
-    /// <exception cref="Exception">throw, when something is wrong with language file</exception>
-    /// <remarks>
-    /// throw Exception, when something is wrong with language file
-    /// </remarks>
+    /// <exception cref="LangLoadException">throws, when something is wrong with language file</exception>
     public LangLoader(string langName)
     {
         LoadLang(langName);
@@ -42,10 +39,7 @@ public class LangLoader
     /// Loads language model and changes all translations
     /// </summary>
     /// <param name="name">Name of JSON language file without extension</param>
-    /// <exception cref="LangLoadException">throw when something went wrong with loading language file</exception>
-    /// <remarks>
-    /// throw LangLoadException, when something is wrong with language load
-    /// </remarks>
+    /// <exception cref="LangLoadException">throws when something went wrong with loading language file</exception>
     public void LoadLang(string name)
     {
         try{
