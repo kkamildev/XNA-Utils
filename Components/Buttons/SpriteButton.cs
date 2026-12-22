@@ -8,14 +8,18 @@ namespace XnaUtils.Components.Buttons;
 public class SpriteButton<T1, T2> : Button<T1> where T1 : struct, Enum where T2 : struct, Enum
 {
     protected AlignedSprite<T2> _sprite;
-    public SpriteButton(Text<T1> text, AlignedSprite<T2> sprite, Action onclick) : base(onclick, text)
+    public SpriteButton(Action onclick, Text<T1> text, AlignedSprite<T2> sprite) : base(onclick, text)
+    {
+        _sprite = sprite;
+    }
+    public SpriteButton(Action onclick, Point size, Text<T1> text, AlignedSprite<T2> sprite) : base(onclick, size, text)
     {
         _sprite = sprite;
     }
 
     public override void Draw()
     {
-        _sprite.Draw();
+        _sprite?.Draw();
         base.Draw();
     }
 
@@ -24,19 +28,21 @@ public class SpriteButton<T1, T2> : Button<T1> where T1 : struct, Enum where T2 
         set
         {
             base.MainPosition = value;
-            _sprite.Position = value;
+            Point differ = CalculatePositionDiffer(value, false);
+
+            if(_sprite != null) _sprite.Position += differ;
         }
     }
 
-    public float SpriteScale
+    public AlignedSprite<T2> Sprite
     {
         get
         {
-            return _sprite.Scale;
+            return _sprite;
         }
         set
         {
-            _sprite.Scale = value;
+            _sprite = value;
         }
     }
 }

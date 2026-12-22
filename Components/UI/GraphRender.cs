@@ -11,7 +11,7 @@ namespace XnaUtils.Components.UI;
 public class GraphRender<T> : IDisposable where T : IDrawable
 {
     private readonly RenderTarget2D _renderTarget;
-    private Point _finalSize;
+    private Point _finalSize, _offset;
     private T[] _drawableLayers;
     /// <summary>
     /// Constructor of GraphRender class
@@ -22,7 +22,7 @@ public class GraphRender<T> : IDisposable where T : IDrawable
     public GraphRender(Point rawSize, Point finalSize, int layers)
     {
         _renderTarget = new RenderTarget2D(Setup.Graph.GraphicsDevice, rawSize.X, rawSize.Y);
-        _finalSize = finalSize;
+        FinalSize = finalSize;
         _drawableLayers = new T[layers];
     }
     /// <summary>
@@ -47,9 +47,10 @@ public class GraphRender<T> : IDisposable where T : IDrawable
             item?.Draw();
         }
         Setup.Graph.GraphicsDevice.SetRenderTarget(null);
+        
 
         Setup.Batch.Begin(samplerState: SamplerState.PointClamp, blendState:BlendState.NonPremultiplied);
-        Setup.Batch.Draw(_renderTarget, new Rectangle(0, 0, _finalSize.X, _finalSize.Y), Color.White);
+        Setup.Batch.Draw(_renderTarget, new Rectangle(_offset.X, _offset.Y, _finalSize.X, _finalSize.Y), Color.White);
         Setup.Batch.End();
     }
 
@@ -57,6 +58,17 @@ public class GraphRender<T> : IDisposable where T : IDrawable
     {
         _renderTarget.Dispose();
         _drawableLayers = default;
+    }
+
+    public static Point CalculateSizeByAspectRadio(Point rawWindowSize, float aspectRatio)
+    {
+        Point finalPoint;
+        finalPoint = new((int)MathF.Round(rawWindowSize.Y * aspectRatio), rawWindowSize.Y);
+        if(finalPoint.X > rawWindowSize.X)
+        {
+            finalPoint = new(rawWindowSize.X, (int)MathF.Round(rawWindowSize.X * (1 / aspectRatio)));
+        }
+        return finalPoint;
     }
     /// <summary>
     /// Final size of texture that will be scaled to it
@@ -70,6 +82,8 @@ public class GraphRender<T> : IDisposable where T : IDrawable
         set
         {
             _finalSize = value;
+            Point viewportSize = new(Setup.Graph.GraphicsDevice.Viewport.Width, Setup.Graph.GraphicsDevice.Viewport.Height);
+            _offset = (viewportSize - _finalSize) / new Point(2);
         }
     }
     /// <summary>

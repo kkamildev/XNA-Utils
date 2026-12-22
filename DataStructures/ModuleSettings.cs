@@ -9,45 +9,30 @@ namespace XnaUtils.DataStructures;
 public class ModuleSettings
 {
     private readonly string _appDirectory = AppContext.BaseDirectory;
-    private readonly bool _logging;
     private readonly string _appPath;
-    private readonly string _logsFolderPath;
     private readonly string _langsFolderPath;
-    private readonly Point _resolution, _screenSize;
-    public ModuleSettings(bool logging, string appPath, string logsFolder, Point resolution, Point screenSize, string langsFolder)
+    private readonly Point _resolution;
+    private Point _windowSize;
+    public ModuleSettings(string appPath, Point resolution, Point windowSize, string langsFolder)
     {
-        _logging = logging;
         _appPath = appPath;
-        _logsFolderPath = Path.Join(_appPath, logsFolder);
         _resolution = resolution;
         _langsFolderPath = langsFolder;
-        _screenSize = screenSize;
+        _windowSize = windowSize;
         CreateDirectories();
     }
-    public ModuleSettings(string folderName, Point screenSize)
+    public ModuleSettings(string folderName, Point windowSize)
     {
-        _logging = true;
         _appPath = Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), folderName);
-        _logsFolderPath = Path.Join(_appPath, "logs");
         _resolution = new Point(1920, 1080);
         _langsFolderPath = Path.Join("Content", "lang");
-        _screenSize = screenSize;
+        _windowSize = windowSize;
         CreateDirectories();
     }
 
     private void CreateDirectories()
     {
         Directory.CreateDirectory(_appPath);
-        Directory.CreateDirectory(_logsFolderPath);
-    }
-
-
-    public bool Logging
-    {
-        get
-        {
-            return _logging;
-        }
     }
 
     public string AppPath
@@ -55,14 +40,6 @@ public class ModuleSettings
         get
         {
             return _appPath;
-        }
-    }
-
-    public string LogsFolderPath
-    {
-        get
-        {
-            return _logsFolderPath;
         }
     }
 
@@ -82,11 +59,15 @@ public class ModuleSettings
         }
     }
 
-    public Point ScreenSize
+    public Point WindowSize
     {
         get
         {
-            return _screenSize;
+            return _windowSize;
+        }
+        set
+        {
+            _windowSize = value;
         }
     }
 

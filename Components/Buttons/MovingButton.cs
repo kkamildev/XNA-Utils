@@ -1,20 +1,24 @@
 
 using Microsoft.Xna.Framework;
 using XnaUtils.Animations;
+using XnaUtils.Components.Sprites;
 using XnaUtils.Components.Texts;
 
 namespace XnaUtils.Components.Buttons;
 
-public class MovingButton<T> : Button<T> where T : struct, Enum
+public class MovingButton<T1, T2> : SpriteButton<T1, T2> where T1 : struct, Enum where T2 : struct, Enum
 {
     private EaseOutAnimation _animation;
     private readonly float _seconds;
     public Vector2 MoveVector{get;set;}
-    private Point _position;
-    public MovingButton(Action onClick, Text<T> text, float seconds = 0.3f) : base(onClick, text)
+    private Point _movedFromPosition;
+    public MovingButton(Action onClick, Text<T1> text, AlignedSprite<T2> sprite, float seconds = 0.3f) : base(onClick, text, sprite)
     {
         _seconds = seconds;
-        _position = text.Position;
+    }
+    public MovingButton(Action onClick, Point size, Text<T1> text, AlignedSprite<T2> sprite, float seconds = 0.3f) : base(onClick, size, text, sprite)
+    {
+        _seconds = seconds;
     }
 
     public override bool Selected {
@@ -33,18 +37,16 @@ public class MovingButton<T> : Button<T> where T : struct, Enum
     }
 
     public override Point MainPosition {
-        get {
-            return _position;
-        }
+        get => _movedFromPosition;
         set
         {
-            _position = value;
+            _movedFromPosition = value;
             if(_animation != null)
             {
-                base.MainPosition = _position + (_animation.Progress * MoveVector).ToPoint();
+                base.MainPosition = _movedFromPosition + (_animation.Progress * MoveVector).ToPoint();
             } else
             {
-               base.MainPosition = _position;
+               base.MainPosition = _movedFromPosition;
             }
         }
     }
@@ -57,7 +59,7 @@ public class MovingButton<T> : Button<T> where T : struct, Enum
             _animation.Update();
             if(_animation.BaseProgress < 1f)
             {
-                base.MainPosition = _position + (_animation.Progress * MoveVector).ToPoint();
+                base.MainPosition = _movedFromPosition + (_animation.Progress * MoveVector).ToPoint();
             }
         }
     }

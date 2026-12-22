@@ -12,6 +12,12 @@ public class Button<T> : ButtonBase where T : struct, Enum
     private Color _mainTextColor;
     public Color ChangeColor{get;set;}
 
+    public Button(Action onClick, Point size, Text<T> text) : base(onClick, size)
+    {
+        _text = text;
+        _mainTextColor = _text.Color;
+        ChangeColor = Color.Yellow;
+    }
     public Button(Action onClick, Text<T> text) : base(onClick)
     {
         _text = text;
@@ -31,13 +37,11 @@ public class Button<T> : ButtonBase where T : struct, Enum
 
     public override Point MainPosition
     {
-        get
-        {
-            return _text.Position;
-        }
+        get => base.MainPosition;
         set
         {
-            _text.Position = value;
+            Point differ = CalculatePositionDiffer(value);
+            _text.Position += differ;
         }
     }
 

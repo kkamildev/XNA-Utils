@@ -13,7 +13,7 @@ public class PointerManager
 
     public PointerManager()
     {
-        PrimaryPosition = Setup.Settings.ScreenSize / new Point(2);
+        PrimaryPosition = Setup.Settings.WindowSize / new Point(2);
     }
     /// <summary>
     /// Update mouse logic
@@ -21,8 +21,8 @@ public class PointerManager
     /// <param name="state">XNA MouseState</param>
     public void Update(MouseState state)
     {
-        Mouse.SetPosition(Setup.Settings.ScreenSize.X, Setup.Settings.ScreenSize.Y);
-        Vector2 differ = (state.Position - Setup.Settings.ScreenSize / new Point(2)).ToVector2() * _mouseSensitivity;
+        Mouse.SetPosition(Setup.Settings.WindowSize.X / 2, Setup.Settings.WindowSize.Y / 2);
+        Vector2 differ = (state.Position - Setup.Settings.WindowSize / new Point(2)).ToVector2() * _mouseSensitivity;
 
         if(differ != Vector2.Zero)
         {
@@ -75,8 +75,8 @@ public class PointerManager
         set
         {
             _primaryPosition = value;
-            _primaryPointerPosition = new Point(Math.Clamp(value.X, 0, Setup.Settings.ScreenSize.X), Math.Clamp(value.Y, 0, Setup.Settings.ScreenSize.Y));
-            _pointerPosition = _primaryPointerPosition / Setup.Settings.ScreenSize * Setup.Settings.Resolution;
+            _primaryPointerPosition = new Point(Math.Clamp(value.X, 0, Setup.Settings.WindowSize.X), Math.Clamp(value.Y, 0, Setup.Settings.WindowSize.Y));
+            _pointerPosition = _primaryPointerPosition / Setup.Settings.WindowSize * Setup.Settings.Resolution;
         }
     }
 

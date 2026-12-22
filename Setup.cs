@@ -8,6 +8,7 @@ namespace XnaUtils;
 
 public class Setup
 {
+    public static bool Focused{get;set;}
     public static float DeltaTime{get;set;}
     public static GraphicsDeviceManager Graph{get; set;}
     public static SpriteBatch Batch{get;set;}
