@@ -44,7 +44,7 @@ public class TextGroup<T> : UIBase, IDisposable where T : struct, Enum
         }
     }
 
-    public override Vector2 MainPosition
+    public override Point MainPosition
     {
         get
         {
@@ -52,7 +52,7 @@ public class TextGroup<T> : UIBase, IDisposable where T : struct, Enum
         }
         set
         {
-            Vector2 differ = CalculatePositionDiffer(value);
+            Point differ = CalculatePositionDiffer(value);
             foreach (Text<T> text in _texts)
             {
                 text.Position += differ;

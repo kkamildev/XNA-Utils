@@ -10,7 +10,7 @@ namespace XnaUtils.Components.UI;
 public abstract class UIBase : IDrawable
 {
     protected Color _mainColor;
-    protected Vector2 _mainPosition;
+    protected Point _mainPosition;
     private UIBase _parent;
     /// <summary>
     /// Constructor of UIBase
@@ -18,7 +18,7 @@ public abstract class UIBase : IDrawable
     public UIBase()
     {
         _mainColor = Color.White;
-        _mainPosition = Vector2.Zero;
+        _mainPosition = Point.Zero;
     }
     /// <summary>
     /// Constructor of UIBase
@@ -45,9 +45,9 @@ public abstract class UIBase : IDrawable
     /// <param name="newValue">New value that changes MainPosition</param>
     /// <param name="changeValue">Is this function changes MainPosition with new value</param>
     /// <returns>Difference between newValue and MainPosition</returns>
-    protected Vector2 CalculatePositionDiffer(Vector2 newValue, bool changeValue = true)
+    protected Point CalculatePositionDiffer(Point newValue, bool changeValue = true)
     {
-        Vector2 differ = newValue - MainPosition;
+        Point differ = newValue - MainPosition;
         if(changeValue) _mainPosition = newValue;
         return differ;
     }
@@ -55,7 +55,7 @@ public abstract class UIBase : IDrawable
     /// <summary>
     /// Main position of UI component
     /// </summary>
-    public virtual Vector2 MainPosition
+    public virtual Point MainPosition
     {
         get
         {

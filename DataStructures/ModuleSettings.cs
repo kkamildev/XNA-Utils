@@ -13,9 +13,8 @@ public class ModuleSettings
     private readonly string _appPath;
     private readonly string _logsFolderPath;
     private readonly string _langsFolderPath;
-    private readonly Vector2 _resolution;
-    private readonly Vector2 _screenSize;
-    public ModuleSettings(bool logging, string appPath, string logsFolder, Vector2 resolution, Vector2 screenSize, string langsFolder)
+    private readonly Point _resolution, _screenSize;
+    public ModuleSettings(bool logging, string appPath, string logsFolder, Point resolution, Point screenSize, string langsFolder)
     {
         _logging = logging;
         _appPath = appPath;
@@ -25,12 +24,12 @@ public class ModuleSettings
         _screenSize = screenSize;
         CreateDirectories();
     }
-    public ModuleSettings(string folderName, Vector2 screenSize)
+    public ModuleSettings(string folderName, Point screenSize)
     {
         _logging = true;
         _appPath = Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), folderName);
         _logsFolderPath = Path.Join(_appPath, "logs");
-        _resolution = new Vector2(1920, 1080);
+        _resolution = new Point(1920, 1080);
         _langsFolderPath = Path.Join("Content", "lang");
         _screenSize = screenSize;
         CreateDirectories();
@@ -83,7 +82,7 @@ public class ModuleSettings
         }
     }
 
-    public Vector2 ScreenSize
+    public Point ScreenSize
     {
         get
         {
@@ -91,7 +90,7 @@ public class ModuleSettings
         }
     }
 
-    public Vector2 Resolution
+    public Point Resolution
     {
         get
         {

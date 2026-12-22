@@ -11,13 +11,13 @@ public class Text<Font> : IDisposable where Font : struct, Enum
     protected int _font;
     protected string _cache;
     protected string _translationKey;
-    protected Vector2 _position;
+    protected Point _position;
     private object[] _stringParams;
     public Color Color{get;set;}
     public float LayerDepth{get;set;}
     public float Scale{get;set;}
 
-    public Text(Font font, string translationKey, Vector2 position)
+    public Text(Font font, string translationKey, Point position)
     {
         _font = (int)(object)font;
         _stringParams = [];
@@ -54,7 +54,7 @@ public class Text<Font> : IDisposable where Font : struct, Enum
 
     public virtual void Draw()
     {
-        Setup.Batch.DrawString(Setup.CL.Fonts[_font], Content, Position, Color, 0f, Vector2.Zero, Scale, SpriteEffects.None, LayerDepth);
+        Setup.Batch.DrawString(Setup.CL.Fonts[_font], Content, Position.ToVector2(), Color, 0f, Vector2.Zero, Scale, SpriteEffects.None, LayerDepth);
     }
 
     public void Dispose()
@@ -109,7 +109,7 @@ public class Text<Font> : IDisposable where Font : struct, Enum
         }
     }
 
-    public Vector2 Position
+    public Point Position
     {
         get
         {

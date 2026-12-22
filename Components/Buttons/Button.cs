@@ -29,7 +29,7 @@ public class Button<T> : ButtonBase where T : struct, Enum
         _text.Dispose();
     }
 
-    public override Vector2 MainPosition
+    public override Point MainPosition
     {
         get
         {

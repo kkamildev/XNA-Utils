@@ -10,9 +10,9 @@ public class Sprite<T> where T : struct
     public float Scale{get;set;}
     public float LayerDepth{get;set;}
     protected int _texture;
-    protected Vector2 _position;
+    protected Point _position;
 
-    public Sprite(T textures, Vector2 position)
+    public Sprite(T textures, Point position)
     {
         _texture = (int)(object)textures;
         _position = position;
@@ -22,10 +22,10 @@ public class Sprite<T> where T : struct
 
     public virtual void Draw()
     {
-        Setup.Batch.Draw(Setup.CL.Textures[_texture], _position, null, Color, 0f, Vector2.Zero, Scale, SpriteEffects.None, LayerDepth);
+        Setup.Batch.Draw(Setup.CL.Textures[_texture], _position.ToVector2(), null, Color, 0f, Vector2.Zero, Scale, SpriteEffects.None, LayerDepth);
     }
 
-    public virtual Vector2 Position
+    public virtual Point Position
     {
         get
         {

@@ -42,8 +42,7 @@ public class InputListener<Control> where Control : struct, Enum
             return Control.GetHashCode();
         }
     }
-
-    public event Action<string> OnPressedAnyKeyboardKey;
+    public PointerManager Pointer{get;private set;}
     private readonly Dictionary<ControlMap, Action<bool>> _actions;
     private event Action _anyKeyPressedAction;
     private KeyboardState _keyboardState;
@@ -54,8 +53,12 @@ public class InputListener<Control> where Control : struct, Enum
     private readonly List<Action> _actionsToExec;
     private readonly Lock _lockObject = new();
     
-    public InputListener()
+    public InputListener(bool usePointer = true)
     {
+        if(usePointer)
+        {
+            Pointer = new();
+        }
         _pressedControls = [];
         _actions = [];
         _controls = [];
@@ -178,6 +181,11 @@ public class InputListener<Control> where Control : struct, Enum
         _keyboardState = Keyboard.GetState();
         _mouseState = Mouse.GetState();
         _gamePadState = GamePad.GetState(PlayerIndex.One);
+        if(Pointer != null)
+        {
+            Pointer.Update(_mouseState);
+            Pointer.Update(_gamePadState);
+        }
 
         if(_keyboardState.GetPressedKeyCount() >= 1 || InputHelper.IsAnyMouseButtonPressed(_mouseState) || InputHelper.IsAnyPadButtonPressed(_gamePadState))
         {
@@ -204,13 +212,5 @@ public class InputListener<Control> where Control : struct, Enum
         }
         _actionsToExec.Clear();
     }
-    /// <summary>
-    /// Calculates mouse position in window resolution
-    /// </summary>
-    /// <returns>XNA Vector2 position that represents mouse position in screen resolution</returns>
-    public Vector2 GetMousePos()
-    {
-        Vector2 primaryPos = _mouseState.Position.ToVector2();
-        return primaryPos / Setup.Settings.ScreenSize * Setup.Settings.Resolution;
-    }
+
 }

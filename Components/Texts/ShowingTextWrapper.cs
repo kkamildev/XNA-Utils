@@ -36,11 +36,11 @@ public class ShowingTextWrapper<T> : UIBase, IDisposable where T : struct, Enum
         _text.Dispose();
     }
     
-    public override Vector2 MainPosition {
+    public override Point MainPosition {
         get => base.MainPosition;
         set
         {
-            Vector2 differ = CalculatePositionDiffer(value);
+            Point differ = CalculatePositionDiffer(value);
 
             _text.Position += differ;
         }

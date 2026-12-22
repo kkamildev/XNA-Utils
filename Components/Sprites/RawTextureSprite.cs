@@ -8,14 +8,14 @@ namespace XnaUtils.Components.Sprites;
 public class RawTextureSprite : Sprite<int>, IDisposable
 {
     private Texture2D _rawTexture;
-    public RawTextureSprite(Texture2D rawTexture, Vector2 position) : base(-1, position)
+    public RawTextureSprite(Texture2D rawTexture, Point position) : base(-1, position)
     {
         _rawTexture = rawTexture;
     }
 
     public override void Draw()
     {
-        Setup.Batch.Draw(_rawTexture, _position, null, Color, 0f, Vector2.Zero, Scale, SpriteEffects.None, LayerDepth);
+        Setup.Batch.Draw(_rawTexture, _position.ToVector2(), null, Color, 0f, Vector2.Zero, Scale, SpriteEffects.None, LayerDepth);
     }
     public void Dispose()
     {

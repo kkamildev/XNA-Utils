@@ -19,7 +19,7 @@ public class SpriteButton<T1, T2> : Button<T1> where T1 : struct, Enum where T2 
         base.Draw();
     }
 
-    public override Vector2 MainPosition {
+    public override Point MainPosition {
         get => base.MainPosition;
         set
         {

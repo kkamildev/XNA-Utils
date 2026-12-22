@@ -10,7 +10,7 @@ public class MovingButton<T> : Button<T> where T : struct, Enum
     private EaseOutAnimation _animation;
     private readonly float _seconds;
     public Vector2 MoveVector{get;set;}
-    private Vector2 _position;
+    private Point _position;
     public MovingButton(Action onClick, Text<T> text, float seconds = 0.3f) : base(onClick, text)
     {
         _seconds = seconds;
@@ -32,7 +32,7 @@ public class MovingButton<T> : Button<T> where T : struct, Enum
         }
     }
 
-    public override Vector2 MainPosition {
+    public override Point MainPosition {
         get {
             return _position;
         }
@@ -41,7 +41,7 @@ public class MovingButton<T> : Button<T> where T : struct, Enum
             _position = value;
             if(_animation != null)
             {
-                base.MainPosition = _position + _animation.Progress * MoveVector;
+                base.MainPosition = _position + (_animation.Progress * MoveVector).ToPoint();
             } else
             {
                base.MainPosition = _position;
@@ -57,7 +57,7 @@ public class MovingButton<T> : Button<T> where T : struct, Enum
             _animation.Update();
             if(_animation.BaseProgress < 1f)
             {
-                base.MainPosition = _position + _animation.Progress * MoveVector;
+                base.MainPosition = _position + (_animation.Progress * MoveVector).ToPoint();
             }
         }
     }

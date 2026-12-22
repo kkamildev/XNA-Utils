@@ -14,16 +14,16 @@ public class AlignedTextGroup<T> : TextGroup<T> where T : struct, Enum
     }
 
     private Alignment _aligment;
-    private Vector2 _margin;
+    private Point _margin;
 
-    public AlignedTextGroup(Text<T>[] texts, Vector2 margin, Alignment aligment = Alignment.VERTICAL) : base(texts)
+    public AlignedTextGroup(Text<T>[] texts, Point margin, Alignment aligment = Alignment.VERTICAL) : base(texts)
     {
         _aligment = aligment;
         _margin = margin;
-        MainPosition = new Vector2(0);
+        MainPosition = Point.Zero;
     }
 
-    public override Vector2 MainPosition {
+    public override Point MainPosition {
         get
         {
             return base.MainPosition;
@@ -35,14 +35,14 @@ public class AlignedTextGroup<T> : TextGroup<T> where T : struct, Enum
             {
                 for(int i = 0;i<_texts.Length;i++)
                 {
-                    _texts[i].Position = new Vector2(_mainPosition.X, _mainPosition.Y + i * _margin.Y);
+                    _texts[i].Position = new Point(_mainPosition.X, _mainPosition.Y + i * _margin.Y);
                 }
             }
             if(_aligment == Alignment.HORIZONTAL)
             {
                 for(int i = 0; i < _texts.Length; i++)
                 {
-                    _texts[i].Position = new Vector2(_mainPosition.X + i * _margin.X, _mainPosition.Y);
+                    _texts[i].Position = new Point(_mainPosition.X + i * _margin.X, _mainPosition.Y);
                 }
             }
         }
