@@ -1,7 +1,5 @@
 
 
-using System;
-using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
@@ -43,7 +41,7 @@ public class ContentLoader
     /// <param name="resource">Resource object to inject</param>
     /// <exception cref="UnsupportedResourceException">Throws, when Resource Type is not supported in this method</exception>
     /// <exception cref="ResourcePathNotSpecifiedException">Throws, when Resource.Path is null</exception>
-    public async void InjectResource<T>(Resource<T> resource) where T : struct, Enum
+    public async Task InjectResource<T>(Resource<T> resource) where T : struct, Enum
     {
         int index = (int)(object)resource.ResourceName;
         if(resource.Path == null)
@@ -82,7 +80,7 @@ public class ContentLoader
     /// <param name="resource">Resource object to inject</param>
     /// <param name="data">Raw data of resource, skipping getting resource by path</param>
     /// <exception cref="UnsupportedResourceException">Throws, when Resource Type is not supported in this method</exception>
-    public async void InjectResource<T>(Resource<T> resource, object data) where T : struct, Enum
+    public async Task InjectResource<T>(Resource<T> resource, object data) where T : struct, Enum
     {
         int index = (int)(object)resource.ResourceName;
         switch(resource.TypeOfResource)
