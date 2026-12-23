@@ -45,6 +45,15 @@ public class AlignedText<T> : Text<T> where T : struct, Enum
         }
     }
 
+    public override int MaxLength {
+        get => base.MaxLength;
+        set
+        {
+            base.MaxLength = value;
+            _textSize = Setup.CL.Fonts[_font].MeasureString(_cache);
+        }
+    }
+
     public Vector2 TextSize
     {
         get

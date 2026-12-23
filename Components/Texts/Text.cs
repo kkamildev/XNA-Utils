@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using XnaUtils.Input;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using XnaUtils.Helpers;
 
 namespace XnaUtils.Components.Texts;
 
@@ -13,6 +14,7 @@ public class Text<Font> : IDisposable where Font : struct, Enum
     protected string _translationKey;
     protected Point _position;
     private object[] _stringParams;
+    private int _maxLength = int.MaxValue;
     public Color Color{get;set;}
     public float LayerDepth{get;set;}
     public float Scale{get;set;}
@@ -35,19 +37,19 @@ public class Text<Font> : IDisposable where Font : struct, Enum
         {
             if(_stringParams.Length == 0)
             {
-                _cache = value;
+                _cache = value.Truncate(_maxLength, "");
             } else
             {
-                _cache = string.Format(value, StringParams);
+                _cache = string.Format(value, StringParams).Truncate(_maxLength, "");
             }
         } else
         {
             if(_stringParams.Length == 0)
             {
-                _cache = _translationKey;
+                _cache = _translationKey.Truncate(_maxLength, "");
             } else
             {
-                _cache = string.Format(_translationKey, StringParams);
+                _cache = string.Format(_translationKey, StringParams).Truncate(_maxLength, "");
             }
         }
     }
@@ -97,6 +99,19 @@ public class Text<Font> : IDisposable where Font : struct, Enum
         set
         {
             _translationKey = value;
+            UpdateText();
+        }
+    }
+
+    public virtual int MaxLength
+    {
+        get
+        {
+            return _maxLength;
+        }
+        set
+        {
+            _maxLength = value;
             UpdateText();
         }
     }

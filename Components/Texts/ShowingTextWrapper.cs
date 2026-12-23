@@ -2,7 +2,6 @@
 
 using Microsoft.Xna.Framework;
 using XnaUtils.Components.UI;
-using XnaUtils.Helpers;
 using XnaUtils.States;
 
 namespace XnaUtils.Components.Texts;
@@ -11,19 +10,28 @@ public class ShowingTextWrapper<T> : UIBase, IDisposable where T : struct, Enum
 {
     private readonly Text<T> _text;
     private readonly ValueState<int> _textState;
-    private string _translationKey;
+    private int _maxLength;
+    public event Action OnNewLetter;
     
-    public ShowingTextWrapper(Text<T> text, string translationKey)
+    public ShowingTextWrapper(Text<T> text)
     {
-        _translationKey = translationKey;
-        _textState = new(OnLetterCountChange);
         _text = text;
-        _text.StringParams = [""];
+        UpdateTextData();
+        _textState = new(OnLetterCountChange, int.MaxValue);
+    }
+
+    public void UpdateTextData()
+    {
+        int prevMaxLength = _text.MaxLength;
+        _text.MaxLength = int.MaxValue;
+        _maxLength = _text.Content.Length;
+        _text.MaxLength = prevMaxLength;
     }
 
     private void OnLetterCountChange(int value)
     {
-        _text.ChangeParam(0, Setup.LL.Translations[_translationKey].Truncate(value, ""));
+        OnNewLetter?.Invoke();
+        _text.MaxLength = value;
     }
 
     public override void Draw()
@@ -59,21 +67,7 @@ public class ShowingTextWrapper<T> : UIBase, IDisposable where T : struct, Enum
     {
         set
         {
-            _textState.CurrentValue = (int)Math.Round(value * Setup.LL.Translations[_translationKey].Length);
-        }
-    }
-
-    public string TranslationKey
-    {
-        get
-        {
-            return _translationKey;
-        }
-        set
-        {
-            float prevValue = _textState.CurrentValue / Setup.LL.Translations[_translationKey].Length;
-            _translationKey = value;
-            Progress = prevValue;
+            _textState.CurrentValue = (int)Math.Round(value * _maxLength);
         }
     }
 
