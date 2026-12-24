@@ -7,9 +7,10 @@ namespace XnaUtils.Input;
 public class PointerManager
 {
     private Point _pointerPosition, _primaryPointerPosition, _primaryPosition;
-    private readonly float _padSensitivity = 5f;
-    private readonly float _mouseSensitivity = 1f;
     private readonly float _padDeadzone = 0.2f;
+
+    public float PadSensitivity{get;set;} = 1f;
+    public float MouseSensitivity{get;set;} = 1f;
 
     public PointerManager()
     {
@@ -22,11 +23,12 @@ public class PointerManager
     public void Update(MouseState state)
     {
         Mouse.SetPosition(Setup.Settings.WindowSize.X / 2, Setup.Settings.WindowSize.Y / 2);
-        Vector2 differ = (state.Position - Setup.Settings.WindowSize / new Point(2)).ToVector2() * _mouseSensitivity;
+        Vector2 differ = (state.Position - Setup.Settings.WindowSize / new Point(2)).ToVector2() * MouseSensitivity;
 
         if(differ != Vector2.Zero)
         {
             PrimaryPosition += differ.ToPoint();
+            PrimaryCursorPosition += differ.ToPoint();
         }
     }
     /// <summary>
@@ -39,8 +41,9 @@ public class PointerManager
 
         if (leftStick.Length() < _padDeadzone) leftStick = Vector2.Zero;
 
-        Vector2 move = new Vector2(leftStick.X, -leftStick.Y) * _padSensitivity;;
+        Vector2 move = new Vector2(leftStick.X, -leftStick.Y) * PadSensitivity;
         PrimaryPosition += move.ToPoint();
+        PrimaryCursorPosition += move.ToPoint();
     }
 
     /// <summary>
@@ -62,9 +65,14 @@ public class PointerManager
         {
             return _primaryPointerPosition;
         }
+        private set
+        {
+            _primaryPointerPosition = new Point(Math.Clamp(value.X, 0, Setup.Settings.WindowSize.X), Math.Clamp(value.Y, 0, Setup.Settings.WindowSize.Y));
+            _pointerPosition = (_primaryPointerPosition.ToVector2() / Setup.Settings.WindowSize.ToVector2() * Setup.Settings.Resolution.ToVector2()).ToPoint();
+        }
     }
     /// <summary>
-    /// Full calculated position without any boundaries
+    /// Full calculated position without any boundaries 
     /// </summary>
     public Point PrimaryPosition
     {
@@ -75,8 +83,6 @@ public class PointerManager
         set
         {
             _primaryPosition = value;
-            _primaryPointerPosition = new Point(Math.Clamp(value.X, 0, Setup.Settings.WindowSize.X), Math.Clamp(value.Y, 0, Setup.Settings.WindowSize.Y));
-            _pointerPosition = _primaryPointerPosition / Setup.Settings.WindowSize * Setup.Settings.Resolution;
         }
     }
 
