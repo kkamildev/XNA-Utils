@@ -29,10 +29,10 @@ public class SpriteIndicatorButton<T1, T2> : Button<T1> where T1 : struct, Enum 
         get => base.MainPosition;
         set
         {
-            base.MainPosition = value;
             Point differ = CalculatePositionDiffer(value, false);
-
             if(_sprite != null) _sprite.Position += differ;
+
+            base.MainPosition = value;
         }
     }
 

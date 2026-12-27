@@ -13,6 +13,7 @@ public class Dialog<T> : UIBase, IDisposable where T : struct, Enum
     {
         NOTHING,
         ALPHA,
+        INSTANT
     }
 
     public class DialogPart
@@ -22,10 +23,10 @@ public class Dialog<T> : UIBase, IDisposable where T : struct, Enum
         public Color[] Colors{get;set;} = [];
         public float[] DurationTimes{get;set;}
         public float InTime{get;set;} = 0f;
-        public float BetweenTime{get;set;}
+        public float BetweenTime{get;set;} = 0.1f;
         public bool AutoNext{get;set;}
         public FadeOutOption FadeOut{get;set;} = FadeOutOption.NOTHING;
-        public float OutTime{get;set;}
+        public float OutTime{get;set;} = 0.1f;
     }
 
     private readonly DialogPart[] _parts;
@@ -35,6 +36,7 @@ public class Dialog<T> : UIBase, IDisposable where T : struct, Enum
 
     public event Action OnFinished;
     public event Action<int> OnNextPart;
+    public event Action<int> OnPartFinished;
     public event Action OnTyping;
 
     public Dialog(ShowingTextWrapper<T>[] dialogLabels, DialogPart[] partsOfDialog)
@@ -85,10 +87,18 @@ public class Dialog<T> : UIBase, IDisposable where T : struct, Enum
             animations.Add(new LinearAnimation(part.DurationTimes[i], null, 0f, 1f));
             animations.Add(new LinearAnimation(part.BetweenTime, NextLabel, 1f, 1f));
         }
-        if(part.AutoNext) animations.Add(new LinearAnimation(part.OutTime, NextPart, 1f, 0f));
+        animations.Add(new LinearAnimation(part.OutTime, NextPartAuto, 1f, 0f));
         _dialogAnimationGroup = new([.. animations]);
     }
 
+    private void NextPartAuto()
+    {
+        if (_parts[_indexOfPart].AutoNext)
+        {
+            NextPart();
+        }
+        OnPartFinished?.Invoke(_indexOfPart);
+    }
     public void NextPart()
     {
         NextPart(_indexOfPart + 1);
@@ -99,7 +109,7 @@ public class Dialog<T> : UIBase, IDisposable where T : struct, Enum
         if(_indexOfLabel < _labels.Length - 1)
         {
             _indexOfLabel++;
-        } 
+        }
     }
 
     private void ResetLabelsFromPart()
@@ -129,6 +139,15 @@ public class Dialog<T> : UIBase, IDisposable where T : struct, Enum
                         foreach (ShowingTextWrapper<T> label in _labels)
                         {
                             label.Text.Alpha = _dialogAnimationGroup.CurrentAnimation.Progress;
+                        }
+                    break;
+                    case FadeOutOption.INSTANT:
+                        if(_dialogAnimationGroup.CurrentAnimation.Progress <= 0)
+                        {
+                            foreach (ShowingTextWrapper<T> label in _labels)
+                            {
+                                label.Text.Alpha = 0f;
+                            }
                         }
                     break;
                 }
