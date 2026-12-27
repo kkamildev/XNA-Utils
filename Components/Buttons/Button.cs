@@ -42,6 +42,7 @@ public class Button<T> : ButtonBase where T : struct, Enum
         {
             Point differ = CalculatePositionDiffer(value);
             _text.Position += differ;
+            base.MainPosition = value;
         }
     }
 

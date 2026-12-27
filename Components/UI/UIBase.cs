@@ -9,9 +9,9 @@ namespace XnaUtils.Components.UI;
 /// </summary>
 public abstract class UIBase : IDrawable
 {
+    private readonly UIBase _parent;
     protected Color _mainColor;
     protected Point _mainPosition;
-    private UIBase _parent;
     /// <summary>
     /// Constructor of UIBase
     /// </summary>
@@ -43,13 +43,10 @@ public abstract class UIBase : IDrawable
     /// Calculates difference between newValue and MainPosition, and updates MainPosition with new value
     /// </summary>
     /// <param name="newValue">New value that changes MainPosition</param>
-    /// <param name="changeValue">Is this function changes MainPosition with new value</param>
     /// <returns>Difference between newValue and MainPosition</returns>
-    protected Point CalculatePositionDiffer(Point newValue, bool changeValue = true)
+    protected Point CalculatePositionDiffer(Point newValue)
     {
-        Point differ = newValue - MainPosition;
-        if(changeValue) _mainPosition = newValue;
-        return differ;
+        return newValue - MainPosition;
     }
 
     /// <summary>

@@ -57,6 +57,7 @@ public class TextGroup<T> : UIBase, IDisposable where T : struct, Enum
             {
                 text.Position += differ;
             }
+            base.MainPosition = value;
         }
     }
 

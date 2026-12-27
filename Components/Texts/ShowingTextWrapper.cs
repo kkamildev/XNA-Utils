@@ -49,8 +49,8 @@ public class ShowingTextWrapper<T> : UIBase, IDisposable where T : struct, Enum
         set
         {
             Point differ = CalculatePositionDiffer(value);
-
             _text.Position += differ;
+            base.MainPosition = value;
         }
     }
 

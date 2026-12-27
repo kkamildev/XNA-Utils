@@ -180,6 +180,7 @@ public class Dialog<T> : UIBase, IDisposable where T : struct, Enum
             {
                 label.MainPosition += differ;
             }
+            base.MainPosition = value;
         }
     }
 }
