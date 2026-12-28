@@ -93,11 +93,11 @@ public class Dialog<T> : UIBase, IDisposable where T : struct, Enum
 
     private void NextPartAuto()
     {
+        OnPartFinished?.Invoke(_indexOfPart);
         if (_parts[_indexOfPart].AutoNext)
         {
             NextPart();
         }
-        OnPartFinished?.Invoke(_indexOfPart);
     }
     public void NextPart()
     {
